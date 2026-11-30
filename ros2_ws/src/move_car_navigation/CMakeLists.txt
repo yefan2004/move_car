@@ -7,4 +7,9 @@ install(DIRECTORY launch config maps models
   DESTINATION share/${PROJECT_NAME}
 )
 
+install(PROGRAMS
+  scripts/cmd_vel_watchdog.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()

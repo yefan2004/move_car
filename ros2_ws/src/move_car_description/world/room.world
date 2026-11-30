@@ -88,5 +88,31 @@
         </visual>
       </link>
     </model>
+        <!-- 在线避障测试箱：
+         不重新建图，让激光和 Local Costmap 动态发现它。 -->
+    <model name="obstacle_box_1">
+      <static>true</static>
+      <pose>1.35 0.0 0.125 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.25 0.25 0.25</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.25 0.25 0.25</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.25 0.1 1</ambient>
+            <diffuse>0.8 0.25 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
   </world>
 </sdf>

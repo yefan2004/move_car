@@ -1,0 +1,91 @@
+# MOVE_CAR 导航回归测试配置
+#
+# 坐标来源：docs/03_测试记录/仿真测试/2026-11-28_SIM-S5-多起点多目标导航验证.md
+#   - 第一阶段：该记录第 3 节，起点 (0.701, 0.000)、目标 (1.200, 0.600)、yaw 0.876
+#   - 第二阶段：该记录第 4 节 8 行表格
+# 禁止使用历史已判定不安全的目标：(1.50,0.00)、(1.30,0.30)、(1.40,-0.30)
+
+project: MOVE_CAR 导航回归测试
+report_root: reports
+
+runtime:
+  robot_model: move_car
+  gazebo_master_uri: http://127.0.0.1:11345
+  map_frame: map
+  base_frame: base_footprint
+  start_tolerance: 0.10        # 摆位后 AMCL 与指令起点的允许偏差 (m)
+  convergence_timeout: 12.0    # 等待 AMCL 收敛 (s)
+  settle_time: 2.0             # 动作结束后额外采样时间 (s)
+  action_timeout: 120.0        # 单个导航动作超时 (s)
+  sample_period: 0.05          # 速度链采样周期 (s)
+
+safety:
+  lethal_cost: 100             # 全局代价 >= 该值视为致命
+  robot_radius: 0.15
+  obstacles:                   # 运行期已知障碍，用于路径预检
+    - name: obstacle_box_1
+      x: 1.35
+      y: 0.00
+      size_x: 0.25
+      size_y: 0.25
+
+pass_criteria:
+  goal_tolerance: 0.25         # 终点与目标允许偏差 (m)
+  yaw_tolerance: 0.30          # 终点朝向允许偏差 (rad)
+  require_chain: true          # 必须采到三段速度数据
+
+# 测试套件：type 决定执行逻辑；当前只实现 navigation
+tests:
+  - name: navigation_regression
+    enabled: true
+    type: navigation
+    cases:
+      # ---- 第一阶段：固定 A→B（3 次）----
+      # 起点朝向记录未给出，取仿真出生朝向 0.0
+      - id: S1-1
+        name: 第一阶段固定 A→B 第 1 次
+        start: {x: 0.701, y: 0.000, yaw: 0.0}
+        goal:  {x: 1.200, y: 0.600, yaw: 0.876}
+      - id: S1-2
+        name: 第一阶段固定 A→B 第 2 次
+        start: {x: 0.701, y: 0.000, yaw: 0.0}
+        goal:  {x: 1.200, y: 0.600, yaw: 0.876}
+      - id: S1-3
+        name: 第一阶段固定 A→B 第 3 次
+        start: {x: 0.701, y: 0.000, yaw: 0.0}
+        goal:  {x: 1.200, y: 0.600, yaw: 0.876}
+
+      # ---- 第二阶段：多起点、多目标（8 次）----
+      # 目标朝向记录未给出，按当时执行值 0.0
+      - id: G1-a
+        name: G1-a
+        start: {x: 0.70, y: 0.00, yaw: 0.0}
+        goal:  {x: 1.50, y: 0.60, yaw: 0.0}
+      - id: G1-b
+        name: G1-b
+        start: {x: 0.70, y: 0.00, yaw: 0.0}
+        goal:  {x: 1.20, y: -0.60, yaw: 0.0}
+      - id: G2-a
+        name: G2-a
+        start: {x: 0.50, y: 0.00, yaw: 0.0}
+        goal:  {x: 1.20, y: 0.60, yaw: 0.0}
+      - id: G2-b
+        name: G2-b
+        start: {x: 0.70, y: -0.40, yaw: 0.0}
+        goal:  {x: 1.20, y: 0.60, yaw: 0.0}
+      - id: G2-c
+        name: G2-c
+        start: {x: 0.30, y: 0.40, yaw: 0.0}
+        goal:  {x: 1.20, y: 0.60, yaw: 0.0}
+      - id: G3-a
+        name: G3-a
+        start: {x: 0.50, y: 0.00, yaw: 0.0}
+        goal:  {x: 1.50, y: 0.60, yaw: 0.0}
+      - id: G3-b
+        name: G3-b
+        start: {x: 0.70, y: -0.40, yaw: 0.0}
+        goal:  {x: 1.10, y: 0.45, yaw: 0.0}
+      - id: G3-c
+        name: G3-c
+        start: {x: 0.30, y: 0.40, yaw: 0.0}
+        goal:  {x: 1.40, y: -0.50, yaw: 0.0}

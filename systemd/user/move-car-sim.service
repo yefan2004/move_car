@@ -1,0 +1,31 @@
+[Unit]
+Description=MOVE_CAR simulation (sim_navigation.launch.py, ROS_DOMAIN_ID=42)
+# 仅用于仿真 domain 42；不要用于实车 domain 0。
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Documents/move_car/ros2_ws
+
+# 仿真域固定 42；启动包装脚本也会再次强制设置，防止继承实车 domain 0。
+Environment=ROS_DOMAIN_ID=42
+Environment=GAZEBO_MASTER_URI=http://127.0.0.1:11345
+
+# 复用现有完整仿真入口，不复制 launch 逻辑。
+ExecStart=%h/Documents/move_car/systemd/move-car-sim-run.sh
+
+# 用服务控制组管理整套进程：
+# - 停止时先向控制组发送 SIGINT，让 ros2 launch（及其子进程）正常收尾；
+# - TimeoutStopSec 后仍未退出的进程由 systemd 对整个控制组发送 SIGKILL；
+# - 不使用 pkill/killall，不按进程名批量杀进程。
+KillMode=control-group
+KillSignal=SIGINT
+TimeoutStopSec=30
+SendSIGKILL=yes
+
+# 明确禁止自动重启；异常退出后由人确认现场再手动 start。
+Restart=no
+
+SyslogIdentifier=move-car-sim
+
+[Install]
+WantedBy=default.target

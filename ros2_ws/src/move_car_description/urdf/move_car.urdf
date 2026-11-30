@@ -212,7 +212,7 @@
     <plugin name='diff_drive' filename='libgazebo_ros_diff_drive.so'>
           <ros>
             <namespace>/</namespace>
-            <remapping>cmd_vel:=cmd_vel_safe</remapping>
+            <remapping>cmd_vel:=cmd_vel_final</remapping>
             <remapping>odom:=odom</remapping>
                       <parameter name="use_sim_time" type="bool">true</parameter>
           </ros>

@@ -9,24 +9,44 @@ collision_monitor:
     source_timeout: 1.0
     base_shift_correction: True
     stop_pub_timeout: 0.5
-    polygons: ["PolygonSlow", "PolygonStop"]
-    PolygonSlow:
-      type: polygon
-      points: [0.70, 0.22, 0.70, -0.22, 0.35, -0.22, 0.35, 0.22]
-      action_type: slowdown
-      max_points: 3
-      slowdown_ratio: 0.3
-      visualize: True
-      polygon_pub_topic: polygon_slowdown
-      enabled: True
+    polygons: ["PolygonStop", "PolygonSlow"]
+
     PolygonStop:
       type: polygon
-      points: [0.35, 0.18, 0.35, -0.18, 0.16, -0.18, 0.16, 0.18]
+      points: [0.20, 0.18, 0.20, -0.18,
+               0.28, -0.18, 0.28, 0.18]
       action_type: stop
       max_points: 3
       visualize: True
       polygon_pub_topic: polygon_stop
       enabled: True
+
+    PolygonSlow:
+      type: polygon
+      points: [0.70, 0.22, 0.70, -0.22, 0.35, -0.22, 0.35, 0.22]
+      action_type: slowdown
+      max_points: 3
+      slowdown_ratio: 0.6
+      visualize: True
+      polygon_pub_topic: polygon_slowdown
+      enabled: True
+
+    FootprintApproach:
+      type: polygon
+      points: [
+        0.11,  0.12,
+        0.11, -0.12,
+       -0.11, -0.12,
+       -0.11,  0.12
+      ]
+      action_type: approach
+      max_points: 3
+      time_before_collision: 1.0
+      simulation_time_step: 0.1
+      visualize: True
+      polygon_pub_topic: footprint_approach
+      enabled: False
+
     observation_sources: ["scan"]
     scan:
       type: scan
